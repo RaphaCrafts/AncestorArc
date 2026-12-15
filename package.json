@@ -1,0 +1,12 @@
+{
+  "name": "ancestorarc",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A privacy-first, open-source family history workspace.",
+  "type": "module",
+  "scripts": {
+    "start": "npx serve .",
+    "test": "node --check app.js"
+  },
+  "license": "AGPL-3.0-only"
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="AncestorArc — a private, open-source family history workspace." />
+    <title>AncestorArc — family history, held lightly</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="wordmark" href="#workspace" aria-label="AncestorArc home">
+        <span class="wordmark-mark" aria-hidden="true">↗</span>
+        <span>Ancestor<span class="wordmark-soft">Arc</span></span>
+      </a>
+      <div class="topbar-meta"><span class="status-dot"></span>Saved locally <span class="separator">·</span> Private by default</div>
+      <button class="quiet-button" id="exportButton" type="button">Export GEDCOM <span aria-hidden="true">↓</span></button>
+    </header>
+
+    <main id="workspace" class="shell">
+      <section class="intro">
+        <div>
+          <p class="kicker">Family archive / 01</p>
+          <h1>Keep the thread<br /><em>in your hands.</em></h1>
+          <p class="intro-copy">A calm place to gather the people, places, and stories that make your family history legible.</p>
+        </div>
+        <div class="intro-note"><span class="note-line"></span><span>Your data stays in this browser until you choose to export or share it.</span></div>
+      </section>
+
+      <section class="toolbar" aria-label="Tree tools">
+        <div class="tree-title"><span class="tree-icon" aria-hidden="true">⌁</span><div><strong>Harrington family</strong><span>4 generations · started today</span></div></div>
+        <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Find someone…" aria-label="Find someone" /></label>
+        <button class="add-button" id="addButton" type="button"><span aria-hidden="true">+</span> Add person</button>
+      </section>
+
+      <section class="tree-area" aria-labelledby="tree-heading">
+        <div class="section-label"><span id="tree-heading">The family line</span><span id="peopleCount">6 people</span></div>
+        <div class="family-tree" id="familyTree"></div>
+        <div class="empty-state" id="emptyState" hidden>No one matches that search. Try a name or clear the search.</div>
+      </section>
+
+      <section class="lower-grid">
+        <article class="side-panel story-panel"><p class="kicker">A note to future you</p><h2>Start with what<br />you already know.</h2><p>Names are a doorway, not the whole house. Add a place, a photograph, a remembered phrase. Small details give the tree its shape.</p><button class="text-button" id="storyButton" type="button">Add a story <span>→</span></button></article>
+        <article class="side-panel privacy-panel"><div class="privacy-icon" aria-hidden="true">◌</div><div><p class="kicker">Privacy, made visible</p><h2>Living people<br />stay private.</h2><p>Every person you add is private by default. Sharing controls will always be explicit and reversible.</p><span class="privacy-rule">LOCAL ONLY <span>·</span> NO ACCOUNT REQUIRED</span></div></article>
+      </section>
+    </main>
+
+    <dialog id="personDialog" class="person-dialog">
+      <form method="dialog" id="personForm">
+        <button class="dialog-close" value="cancel" aria-label="Close">×</button>
+        <p class="kicker">Add to the archive</p><h2>Who belongs<br /><em>in the line?</em></h2>
+        <label>Full name<input id="personName" name="name" required autocomplete="name" placeholder="e.g. Ada Harrington" /></label>
+        <div class="form-row"><label>Birth year<input id="personYear" name="year" inputmode="numeric" pattern="[0-9]{4}" placeholder="e.g. 1912" /></label><label>Relation<select id="personRelation" name="relation"><option value="parent">Parent</option><option value="grandparent">Grandparent</option><option value="child">Child</option><option value="sibling">Sibling</option><option value="other">Other</option></select></label></div>
+        <label class="check-label"><input id="personPrivate" type="checkbox" checked /> Keep this person private</label>
+        <div class="dialog-actions"><button class="quiet-button" value="cancel">Cancel</button><button class="add-button" id="savePerson" value="default">Add person</button></div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
