@@ -1,61 +1,115 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="AncestorArc — a private, open-source family history workspace." />
-    <title>AncestorArc — family history, held lightly</title>
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <header class="topbar">
-      <a class="wordmark" href="#workspace" aria-label="AncestorArc home">
-        <span class="wordmark-mark" aria-hidden="true">↗</span>
-        <span>Ancestor<span class="wordmark-soft">Arc</span></span>
-      </a>
-      <div class="topbar-meta"><span class="status-dot"></span>Saved locally <span class="separator">·</span> Private by default</div>
-      <button class="quiet-button" id="exportButton" type="button">Export GEDCOM <span aria-hidden="true">↓</span></button>
-    </header>
-
-    <main id="workspace" class="shell">
-      <section class="intro">
-        <div>
-          <p class="kicker">Family archive / 01</p>
-          <h1>Keep the thread<br /><em>in your hands.</em></h1>
-          <p class="intro-copy">A calm place to gather the people, places, and stories that make your family history legible.</p>
-        </div>
-        <div class="intro-note"><span class="note-line"></span><span>Your data stays in this browser until you choose to export or share it.</span></div>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AncestorArc — Family tree</title>
+  <script>
+    const appearance = document.documentElement.dataset;
+    appearance.theme = "system";
+    appearance.style = "jade";
+    try {
+      appearance.theme = localStorage.getItem("ancestorarc-theme") || appearance.theme;
+      appearance.style = localStorage.getItem("ancestorarc-style") || appearance.style;
+    } catch { /* Keep the defaults when browser storage is disabled. */ }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="model.js"></script>
+  <script defer src="formats.js"></script>
+  <script defer src="canvas.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="select" viewBox="0 0 24 24"><path d="M5 3 21 13 13 14 9 21Z"/></symbol>
+      <symbol id="pan" viewBox="0 0 24 24"><path d="M8 12V5a1.6 1.6 0 0 1 3.2 0v6-8a1.6 1.6 0 0 1 3.2 0v8-6a1.6 1.6 0 0 1 3.2 0v7-4a1.6 1.6 0 0 1 3.2 0v6c0 5-2.7 8-7 8-3 0-5-1-7-4l-4-6c-.9-1.6.9-3.3 2.4-2L8 13Z"/></symbol>
+      <symbol id="person" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a7 6 0 0 1 14 0v2m3-14v7m-3.5-3.5h7"/></symbol>
+      <symbol id="relation" viewBox="0 0 24 24"><path d="M7 6h10m-5 0v9"/><circle cx="4.5" cy="6" r="2.5"/><circle cx="19.5" cy="6" r="2.5"/><circle cx="12" cy="18" r="3"/></symbol>
+      <symbol id="fit" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><rect x="8" y="9" width="8" height="6"/></symbol>
+      <symbol id="focus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></symbol>
+      <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9.5a3 3 0 1 1 4.4 2.6c-1.1.5-1.4 1-1.4 2M12 17h.01"/></symbol>
+      <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+      <symbol id="import" viewBox="0 0 24 24"><path d="M3 16v5h18v-5M12 3v13m-5-5 5 5 5-5"/></symbol>
+      <symbol id="export" viewBox="0 0 24 24"><path d="M3 16v5h18v-5M12 16V3m-5 5 5-5 5 5"/></symbol>
+      <symbol id="folder" viewBox="0 0 24 24"><path d="M2 19V5h7l2 3h10v3M2 19l3-8h18l-3 8H2Z"/></symbol>
+      <symbol id="local" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="1"/><path d="M12 17v3m-5 0h10"/></symbol>
+      <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+      <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+      <symbol id="undo" viewBox="0 0 24 24"><path d="M3 9h12a6 6 0 0 1 0 12h-4M9 3 3 9l6 6"/></symbol>
+    </defs>
+  </svg>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27V16a13 13 0 1 1 26 0v11M9 27V16a7 7 0 1 1 14 0v11M16 28V16m0 7-7-5m7 5 7-5"/><circle cx="16" cy="15" r="1.5"/></svg>
+      <span>AncestorArc</span>
+    </div>
+    <button id="treeMenu" title="Tree options"><span id="title"></span><svg><use href="#down"/></svg></button>
+    <span class="status"><svg><use href="#local"/></svg><span id="status" role="status">Local only</span></span>
+    <div class="spacer"></div>
+    <button id="theme" title="Appearance" aria-label="Appearance">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+    </button>
+    <button id="find" title="Find a person (Ctrl+K)" aria-label="Find a person"><svg><use href="#search"/></svg><span>Find a person</span></button>
+    <button data-import title="Import a family tree" aria-label="Import a family tree"><svg><use href="#import"/></svg><span>Import</span></button>
+    <button id="exportButton" title="Export a copy" aria-label="Export a copy"><svg><use href="#export"/></svg><span>Export a copy</span></button>
+  </header>
+  <main>
+    <nav aria-label="Canvas tools">
+      <button id="pointer" title="Select and move (V)" aria-label="Select and move" aria-pressed="true"><svg><use href="#select"/></svg></button>
+      <button id="hand" title="Pan (H)" aria-label="Pan" aria-pressed="false"><svg><use href="#pan"/></svg></button>
+      <hr>
+      <button data-add title="Add person (N)" aria-label="Add person"><svg><use href="#person"/></svg></button>
+      <button id="link" title="Add relationship (R)" aria-label="Add relationship"><svg><use href="#relation"/></svg></button>
+      <hr>
+      <button id="fitTree" title="Fit to tree (F)" aria-label="Fit to tree"><svg><use href="#fit"/></svg></button>
+      <button id="focusPerson" title="Focus on selected person (.)" aria-label="Focus on selected person"><svg><use href="#focus"/></svg></button>
+      <div class="spacer"></div>
+      <button id="undoEdit" title="Undo (Ctrl+Z)" aria-label="Undo"><svg><use href="#undo"/></svg></button>
+      <button id="redoEdit" title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><svg><use href="#undo"/></svg></button>
+      <hr>
+      <button id="shortcuts" title="Canvas controls (?)" aria-label="Canvas controls"><svg><use href="#help"/></svg></button>
+    </nav>
+    <section id="workspace" aria-label="Family tree">
+      <svg id="canvas" tabindex="0" aria-label="Family canvas. Press question mark for controls.">
+        <defs><pattern id="grid" patternUnits="userSpaceOnUse" width="28" height="28"><circle cx="2" cy="2" r=".9"/></pattern></defs>
+        <rect width="100%" height="100%" fill="url(#grid)"/>
+        <g id="world"><g id="paths"></g><g id="nodes"></g></g>
+      </svg>
+      <section id="start" hidden>
+        <svg class="lineage" viewBox="0 0 220 88" aria-hidden="true">
+          <path d="M18 9h60m64 0h60M48 9v31h124V9m-62 31v33"/>
+          <g><circle cx="18" cy="9" r="5"/><circle cx="78" cy="9" r="5"/><circle cx="142" cy="9" r="5"/><circle cx="202" cy="9" r="5"/><circle cx="48" cy="40" r="6"/><circle cx="172" cy="40" r="6"/></g>
+          <g class="anchor"><circle cx="48" cy="9" r="2"/><circle cx="172" cy="9" r="2"/><circle cx="110" cy="40" r="2"/></g>
+          <circle class="root" cx="110" cy="73" r="11"/><path class="root" d="M105 73h10m-5-5v10"/>
+        </svg>
+        <h1>Where should we begin?</h1>
+        <button data-add><svg><use href="#person"/></svg>Start with one person<svg><use href="#arrow"/></svg></button>
+        <button data-import><svg><use href="#import"/></svg>Import a GEDCOM file<svg><use href="#arrow"/></svg></button>
+        <button id="open"><svg><use href="#folder"/></svg>Open a local tree<svg><use href="#arrow"/></svg></button>
       </section>
-
-      <section class="toolbar" aria-label="Tree tools">
-        <div class="tree-title"><span class="tree-icon" aria-hidden="true">⌁</span><div><strong>Harrington family</strong><span>4 generations · started today</span></div></div>
-        <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Find someone…" aria-label="Find someone" /></label>
-        <button class="add-button" id="addButton" type="button"><span aria-hidden="true">+</span> Add person</button>
-      </section>
-
-      <section class="tree-area" aria-labelledby="tree-heading">
-        <div class="section-label"><span id="tree-heading">The family line</span><span id="peopleCount">6 people</span></div>
-        <div class="family-tree" id="familyTree"></div>
-        <div class="empty-state" id="emptyState" hidden>No one matches that search. Try a name or clear the search.</div>
-      </section>
-
-      <section class="lower-grid">
-        <article class="side-panel story-panel"><p class="kicker">A note to future you</p><h2>Start with what<br />you already know.</h2><p>Names are a doorway, not the whole house. Add a place, a photograph, a remembered phrase. Small details give the tree its shape.</p><button class="text-button" id="storyButton" type="button">Add a story <span>→</span></button></article>
-        <article class="side-panel privacy-panel"><div class="privacy-icon" aria-hidden="true">◌</div><div><p class="kicker">Privacy, made visible</p><h2>Living people<br />stay private.</h2><p>Every person you add is private by default. Sharing controls will always be explicit and reversible.</p><span class="privacy-rule">LOCAL ONLY <span>·</span> NO ACCOUNT REQUIRED</span></div></article>
-      </section>
-    </main>
-
-    <dialog id="personDialog" class="person-dialog">
-      <form method="dialog" id="personForm">
-        <button class="dialog-close" value="cancel" aria-label="Close">×</button>
-        <p class="kicker">Add to the archive</p><h2>Who belongs<br /><em>in the line?</em></h2>
-        <label>Full name<input id="personName" name="name" required autocomplete="name" placeholder="e.g. Ada Harrington" /></label>
-        <div class="form-row"><label>Birth year<input id="personYear" name="year" inputmode="numeric" pattern="[0-9]{4}" placeholder="e.g. 1912" /></label><label>Relation<select id="personRelation" name="relation"><option value="parent">Parent</option><option value="grandparent">Grandparent</option><option value="child">Child</option><option value="sibling">Sibling</option><option value="other">Other</option></select></label></div>
-        <label class="check-label"><input id="personPrivate" type="checkbox" checked /> Keep this person private</label>
-        <div class="dialog-actions"><button class="quiet-button" value="cancel">Cancel</button><button class="add-button" id="savePerson" value="default">Add person</button></div>
-      </form>
-    </dialog>
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script type="module" src="app.js"></script>
-  </body>
+      <div id="count"></div>
+      <div class="zoom">
+        <button id="zoomOut" aria-label="Zoom out" title="Zoom out (−)"><svg><use href="#minus"/></svg></button>
+        <button id="reset" title="Reset view (0)" aria-label="Reset view">100%</button>
+        <button id="zoomIn" aria-label="Zoom in" title="Zoom in (+)"><svg><use href="#plus"/></svg></button>
+      </div>
+    </section>
+    <aside hidden id="inspector" aria-label="Person details"></aside>
+  </main>
+  <dialog id="dialog" aria-labelledby="heading">
+    <form id="form" autocomplete="off">
+      <div class="heading"><h2 id="heading"></h2><button type="button" data-close aria-label="Close"><svg><use href="#close"/></svg></button></div>
+      <div id="content"></div>
+      <p id="error" role="alert"></p>
+      <footer><button type="button" data-close>Cancel</button><button class="action" id="submit">Save</button></footer>
+    </form>
+  </dialog>
+  <input type="file" id="file" accept=".ged,.gedcom,.json" hidden>
+  <div id="notice" role="status"></div>
+</body>
 </html>
