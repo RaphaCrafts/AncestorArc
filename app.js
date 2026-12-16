@@ -184,6 +184,11 @@
     render();
     if (id) canvas.reveal(id);
   }
+  function dismissPerson() {
+    if (!selected) return;
+    select(null);
+    $('canvas').focus({ preventScroll: true });
+  }
   function visit(id) {
     dialog.close();
     select(id);
@@ -256,7 +261,7 @@
       <h3>Events and evidence</h3>${facts(p.id) || '<p>No events or sources recorded.</p>'}
       <button class="secondary" id="addFact">+ Add an event or evidence</button>`;
     inspector.scrollTop = 0;
-    $('dismiss').onclick = () => select(null);
+    $('dismiss').onclick = dismissPerson;
     $('editPerson').onclick = () => editPerson(p);
     $('writeBio').onclick = () => editBiography(p);
     if ($('readBio')) {
@@ -532,7 +537,7 @@
     const buttons = { v:'pointer', h:'hand', r:'link', f:'fitTree', '.':'focusPerson',
       '0':'reset', '+':'zoomIn', '=':'zoomIn', '-':'zoomOut', '?':'shortcuts' };
     if (k === 'n') editPerson();
-    else if (k === 'escape') select(null);
+    else if (k === 'escape') dismissPerson();
     else if (Object.hasOwn(buttons,k)) $(buttons[k]).click();
     else if (/^arrow(left|right|up|down)$/.test(k)) {
       canvas.pan(k === 'arrowleft' ? 60 : k === 'arrowright' ? -60 : 0,
