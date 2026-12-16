@@ -44,8 +44,7 @@ h1,h2,h3 { font:500 26px/1.2 var(--ui); letter-spacing:-.02em }
 header,nav { background:var(--sheet); display:flex; align-items:center }
 header { height:63px; flex:none; padding:0 22px; gap:5px; border-bottom:1px solid var(--line); font-size:13px }
 .brand { display:flex; align-items:center; gap:10px; font:600 21px var(--ui); letter-spacing:-.025em; padding-right:24px; margin-right:6px; border-right:1px solid var(--line) }
-.brand svg:not(#canvas) { width:31px; height:31px; color:var(--accent); stroke-width:2 }
-.brand circle { fill:currentColor }
+.brand svg:not(#canvas) { width:31px; height:31px; color:var(--accent); fill:currentColor; stroke:none }
 #treeMenu { font-weight:500; font-size:14px }
 #title { white-space:nowrap; max-width:22vw; text-overflow:ellipsis; overflow:hidden }
 #treeMenu svg,#reset + button svg,.status svg { width:16px; height:16px }

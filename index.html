@@ -45,7 +45,10 @@
   </svg>
   <header>
     <div class="brand">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27V16a13 13 0 1 1 26 0v11M9 27V16a7 7 0 1 1 14 0v11M16 28V16m0 7-7-5m7 5 7-5"/><circle cx="16" cy="15" r="1.5"/></svg>
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor" stroke="none">
+        <path id="brand-page" d="M2 6.5C6.4 3.4 11.2 3.3 15 7.3V15c-2-3.2-5-4.8-8.2-5.1a.9.9 0 0 0-.2 1.8c4 .4 7.2 3.1 8.4 6.8V28c-3.5-3-8.2-3.5-13-1.5Z"/>
+        <use href="#brand-page" transform="translate(32 0) scale(-1 1)"/>
+      </svg>
       <span>AncestorArc</span>
     </div>
     <button id="treeMenu" title="Tree options"><span id="title"></span><svg><use href="#down"/></svg></button>
